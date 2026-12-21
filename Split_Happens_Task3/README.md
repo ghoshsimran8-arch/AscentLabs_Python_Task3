@@ -77,6 +77,17 @@ Split_Happens_Task3/
         └── script.js
 ```
 
+## Screenshots
+
+### 1. Python Terminal Sample Run
+![Terminal Sample Run](screenshots/terminal.png)
+
+### 2. Split Happens! Website
+![Website Home Page](screenshots/website-home.png)
+
+### 3. Bill Calculation Results
+![Calculation Results](screenshots/calculation-results.png)
+
 ## Calculation example
 
 For a ₹2,500 bill and a 15% tip:
