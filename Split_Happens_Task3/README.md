@@ -80,13 +80,13 @@ Split_Happens_Task3/
 ## Screenshots
 
 ### 1. Python Terminal Sample Run
-![Terminal Sample Run](screenshots/terminal.png)
+![Terminal Sample Run](screenshots/terminal.jpg)
 
 ### 2. Split Happens! Website
-![Website Home Page](screenshots/website-home.png)
+![Website Home Page](screenshots/website-home.jpg)
 
 ### 3. Bill Calculation Results
-![Calculation Results](screenshots/calculation-results.png)
+![Calculation Results](screenshots/calculation-results.jpg)
 
 ## Calculation example
 
