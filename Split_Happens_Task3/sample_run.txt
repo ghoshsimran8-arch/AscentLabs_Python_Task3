@@ -1,29 +1,18 @@
-SAMPLE RUN — Split Happens!
-
 Command:
-(venv) PS C:\...\Split_Happens_Task3> python app.py
+python sample_demo.py
 
-Expected terminal output:
- * Serving Flask app 'app'
- * Debug mode: on
-WARNING: This is a development server. Do not use it in a production deployment.
- * Running on http://127.0.0.1:5000
-Press CTRL+C to quit
-
-Browser test inputs:
-Bill amount: 2500
-Tip percentage: 15
-Friends: Alex, Sam, Jamie, You
-Split style: Everyone pays equally
-
-Expected calculation:
-Original bill: ₹2500.00
-Tip (15%): ₹375.00
-Total including tip: ₹2875.00
-Alex: ₹718.75
-Sam: ₹718.75
-Jamie: ₹718.75
-You: ₹718.75
-
-Note:
-This file documents a sample run for the README/submission. Replace or supplement it with a screenshot or a fresh terminal capture from your own machine after running the project.
+========== SPLIT HAPPENS! ==========
+        TIP & BILL CALCULATOR
+====================================
+Bill amount       : Rs. 1500.00
+Tip percentage    : 10%
+Number of people  : 3
+------------------------------------
+Tip amount        : Rs. 150.00
+Total bill        : Rs. 1650.00
+------------------------------------
+INDIVIDUAL SHARES
+Person 1          : Rs. 550.00
+Person 2          : Rs. 550.00
+Person 3          : Rs. 550.00
+====================================
