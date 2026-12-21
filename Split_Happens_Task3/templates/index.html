@@ -1,0 +1,243 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7f4ed">
+  <title>Split Happens! — Good food, zero bill drama</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+  <div class="page-shell">
+
+    <nav class="topbar">
+      <a class="brand" href="#">
+        <span class="brand-mark">✳</span> split happens<span class="brand-period">.</span>
+      </a>
+      <span class="nav-note"><span class="live-dot"></span> DINNER MODE ON</span>
+    </nav>
+
+    <main>
+
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">THE FRIENDSHIP-SAVING CALCULATOR</p>
+          <h1>Good food.<br>Great friends.<br><span>Zero bill drama.</span></h1>
+          <p class="hero-subtitle">Let's figure out who owes what. No awkward maths debate required.</p>
+          <div class="hero-tags">
+            <span>✦ fair splits</span>
+            <span>✦ custom tips</span>
+            <span>✦ happy wallets</span>
+          </div>
+        </div>
+
+        <div class="hero-art" aria-label="Decorative dinner illustration">
+          <div class="art-sun"></div>
+          <div class="art-card">
+            <span class="art-spark">✦</span>
+            <div class="receipt-top">GOOD TIMES<br><small>ITEMISED JOY</small></div>
+            <div class="receipt-line"></div>
+            <div class="receipt-line short"></div>
+            <div class="receipt-total">₹ ♥</div>
+            <div class="receipt-smile">☺</div>
+          </div>
+          <span class="doodle doodle-one">✳</span>
+          <span class="doodle doodle-two">♡</span>
+          <span class="art-caption">made for the group chat ↗</span>
+        </div>
+      </section>
+
+      <section class="workspace">
+
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">YOUR TABLE, YOUR RULES</p>
+            <h2>Let's split the bill<span> .</span></h2>
+          </div>
+          <span class="step-pill">01 — 03</span>
+        </div>
+
+        <div class="calculator-grid">
+
+          <!-- INPUT PANEL -->
+          <section class="panel input-panel">
+
+            <div class="panel-heading">
+              <span class="number-bubble lavender">01</span>
+              <div>
+                <h3>The bill</h3>
+                <p>How much was the damage?</p>
+              </div>
+            </div>
+
+            <label for="bill">TOTAL BILL AMOUNT</label>
+
+            <div class="amount-input">
+              <span>₹</span>
+              <input id="bill" type="number" min="0" step="0.01" value="2500" placeholder="0.00">
+            </div>
+
+            <div class="field-heading">
+              <label>02 / THE TIP</label>
+              <span>Choose your vibe</span>
+            </div>
+
+            <div class="tip-options" role="group" aria-label="Tip percentage">
+              <button type="button" class="tip-choice" data-tip="5">5%</button>
+              <button type="button" class="tip-choice" data-tip="10">10%</button>
+              <button type="button" class="tip-choice active" data-tip="15">15%</button>
+              <button type="button" class="tip-choice" data-tip="20">20%</button>
+            </div>
+
+            <label for="custom-tip" class="custom-label">Or enter a custom tip (%)</label>
+            <input id="custom-tip" class="text-input" type="number" min="0" max="1000" step="0.1" placeholder="e.g. 12.5">
+
+            <div class="field-heading friends-heading">
+              <label>03 / YOUR DINNER CREW</label>
+              <span id="friend-count">2 people</span>
+            </div>
+
+            <!-- FRIENDS WITH CUTE AVATARS -->
+            <div id="friends-list" class="friends-list">
+
+              <div class="friend-row">
+                <span class="friend-avatar avatar-yellow">🍟</span>
+                <input class="friend-name" value="Alex" aria-label="Friend 1 name">
+                <button class="remove-friend" type="button" aria-label="Remove Alex">×</button>
+              </div>
+
+              <div class="friend-row">
+                <span class="friend-avatar avatar-mint">🐸</span>
+                <input class="friend-name" value="Sam" aria-label="Friend 2 name">
+                <button class="remove-friend" type="button" aria-label="Remove Sam">×</button>
+              </div>
+
+            </div>
+
+            <button id="add-friend" class="add-friend" type="button">
+              ＋ Add a friend
+            </button>
+
+            <div class="split-mode">
+              <label for="split-mode">SPLIT STYLE</label>
+              <select id="split-mode" class="text-input">
+                <option value="equal">Everyone pays equally</option>
+                <option value="unequal">Custom individual shares</option>
+              </select>
+            </div>
+
+            <div id="unequal-fields" class="unequal-fields hidden">
+              <p class="helper-copy">
+                Enter each person's share of the bill before tip.
+                These must add up to the bill subtotal.
+              </p>
+              <div id="contributions"></div>
+            </div>
+
+            <button id="calculate" class="calculate-button" type="button">
+              Split the bill <span>↗</span>
+            </button>
+
+            <p id="error-message" class="error-message" role="alert"></p>
+
+          </section>
+
+          <!-- RESULTS PANEL -->
+          <aside class="panel result-panel">
+
+            <div class="result-topline">
+              <span class="number-bubble peach">✦</span>
+              <span class="result-label">THE DAMAGE REPORT</span>
+            </div>
+
+            <h3>Your total<span> is looking good.</span></h3>
+
+            <p class="result-intro">
+              A little breakdown, so everyone's on the same page.
+            </p>
+
+            <div class="total-card">
+              <span>EVERYTHING INCLUDED</span>
+              <strong id="total-amount">₹2,875.00</strong>
+
+              <div class="total-meta">
+                <span>Bill <b id="bill-summary">₹2,500.00</b></span>
+                <span>Tip <b id="tip-summary">₹375.00</b></span>
+              </div>
+            </div>
+
+            <div class="people-heading">
+              <h4>Your dinner crew</h4>
+              <span>PAYMENT BREAKDOWN</span>
+            </div>
+
+            <!-- MATCHING RESULT AVATARS -->
+            <div id="results-list" class="results-list">
+
+              <div class="result-person">
+                <span class="result-avatar avatar-yellow">🍟</span>
+                <div class="person-details">
+                  <strong>Alex</strong>
+                  <small>Dinner contribution</small>
+                </div>
+                <b>₹1,437.50</b>
+              </div>
+
+              <div class="result-person">
+                <span class="result-avatar avatar-mint">🐸</span>
+                <div class="person-details">
+                  <strong>Sam</strong>
+                  <small>Dinner contribution</small>
+                </div>
+                <b>₹1,437.50</b>
+              </div>
+
+            </div>
+
+            <div class="settled-note">
+              <span>☺</span>
+              <div>
+                <strong>And that's a wrap!</strong>
+                <small>No maths debates tonight.</small>
+              </div>
+              <span class="confetti">✳</span>
+            </div>
+
+            <div class="result-actions">
+              <button id="copy-result" class="secondary-button" type="button">
+                ▣ Copy breakdown
+              </button>
+              <button id="reset" class="reset-button" type="button">
+                Reset ↺
+              </button>
+            </div>
+
+            <p class="tiny-note">
+              A good meal is better when the maths is sorted. ♡
+            </p>
+
+          </aside>
+
+        </div>
+      </section>
+
+    </main>
+
+    <footer>
+      <span>split happens. © 2026</span>
+      <span>LESS MATHS, MORE MEMORIES ✳</span>
+    </footer>
+
+  </div>
+
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>
+
+
